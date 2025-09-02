@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Entry Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+
+    const locationData = {
+      "Mamit District": {
+        "1-Hachhek": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24", "Part-25", "Part-26", "Part-27", "Part-28", "Part-29"],
+        "2-Dampa": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24", "Part-25", "Part-26"],
+        "3-Mamit": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24", "Part-25", "Part-26", "Part-27", "Part-28"]
+      },
+      "Kolasib District": {
+        "4-Tuirial": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21"],
+        "5-Kolasib": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24"],
+        "6-Serlui": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24", "Part-25"]
+      },
+      "Aizawl District": {
+        "7-Tuivawl": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19"],
+        "8-Chalfilh": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22"],
+        "9-Tawi": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20"],
+        "10-Aizawl North-I": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19"],
+        "11-Aizawl North-II": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21"],
+        "12-Aizawl North-III": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17"],
+        "13-Aizawl East-I": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24", "Part-25"],
+        "14-Aizawl East-II": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16"],
+        "15-Aizawl West-I": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22"],
+        "16-Aizawl West-II": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24"],
+        "17-Aizawl West-III": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21"],
+        "18-Aizawl South-I": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20"],
+        "19-Aizawl South-II": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23"],
+        "20-Aizawl South-III": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24", "Part-25"]
+      },
+      "Champhai District": {
+        "21-Lengteng": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22"],
+        "22-Tuichang": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24"],
+        "23-Champhai North": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24"],
+        "24-Champhai South": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22"],
+        "25-East Tuipui": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19"]
+      },
+      "Serchhip District": {
+        "26-Serchhip": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24", "Part-25"],
+        "27-Tuikum": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24"],
+        "28-Hrangturzo": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24", "Part-25", "Part-26"]
+      },
+      "Lunglei District": {
+        "29-South Tuipui": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18"],
+        "30-Lunglei North": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24", "Part-25"],
+        "31-Lunglei East": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19"],
+        "32-Lunglei West": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22"],
+        "33-Lunglei South": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24"],
+        "34-Thorang": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20"],
+        "35-West Tuipui": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19"]
+      },
+      "Lawngtlai District": {
+        "36-Tuichawng": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24", "Part-25", "Part-26", "Part-27", "Part-28", "Part-29", "Part-30", "Part-31"],
+        "37-Lawngtlai West": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24", "Part-25", "Part-26", "Part-27", "Part-28", "Part-29"],
+        "38-Lawngtlai East": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24", "Part-25", "Part-26", "Part-27", "Part-28"]
+      },
+      "Siaha District": {
+        "39-Saiha": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24", "Part-25", "Part-26", "Part-27", "Part-28", "Part-29", "Part-30", "Part-31", "Part-32", "Part-33", "Part-34", "Part-35", "Part-36", "Part-37"],
+        "40-Palak": ["Part-1", "Part-2", "Part-3", "Part-4", "Part-5", "Part-6", "Part-7", "Part-8", "Part-9", "Part-10", "Part-11", "Part-12", "Part-13", "Part-14", "Part-15", "Part-16", "Part-17", "Part-18", "Part-19", "Part-20", "Part-21", "Part-22", "Part-23", "Part-24", "Part-25", "Part-26", "Part-27", "Part-28", "Part-29", "Part-30", "Part-31", "Part-32"]
+      }
+    };
+
+    const InputField = ({ id, label, value, onChange, placeholder, type = "text", error }) => (
+      <div>
+        <label htmlFor={id} className="block text-sm font-medium text-gray-700 mb-1">
+          {label}
+        </label>
+        <input
+          type={type}
+          id={id}
+          name={id}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder || `Enter ${label}`}
+          className={`w-full px-3 py-2 border ${error ? 'border-red-500' : 'border-gray-300'} rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm`}
+        />
+        {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+      </div>
+    );
+
+    const SelectField = ({ id, label, value, onChange, options, disabled = false, placeholder }) => (
+      <div>
+        <label htmlFor={id} className="block text-sm font-medium text-gray-700 mb-1">
+          {label}
+        </label>
+        <select
+          id={id}
+          name={id}
+          value={value}
+          onChange={onChange}
+          disabled={disabled}
+          className="w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm disabled:bg-gray-50 disabled:cursor-not-allowed"
+        >
+          <option value="">{placeholder}</option>
+          {options.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+      </div>
+    );
+
+    const SubmissionStatus = ({ status, onClose }) => {
+      if (!status) return null;
+
+      const isSuccess = status === 'success';
+      const bgColor = isSuccess ? 'bg-green-100 border-green-400 text-green-700' : 'bg-red-100 border-red-400 text-red-700';
+      const message = isSuccess ? 'Form submitted successfully!' : 'An error occurred. Please try again.';
+
+      return (
+        <div className={`border px-4 py-3 rounded-md relative mb-4 ${bgColor}`} role="alert">
+          <span className="block sm:inline">{message}</span>
+          <button onClick={onClose} className="absolute top-0 bottom-0 right-0 px-4 py-3">
+            <svg className={`fill-current h-6 w-6 ${isSuccess ? 'text-green-500' : 'text-red-500'}`} role="button" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><title>Close</title><path d="M14.348 14.849a1.2 1.2 0 0 1-1.697 0L10 11.819l-2.651 3.029a1.2 1.2 0 1 1-1.697-1.697l2.758-3.15-2.759-3.152a1.2 1.2 0 1 1 1.697-1.697L10 8.183l2.651-3.031a1.2 1.2 0 1 1 1.697 1.697l-2.758 3.152 2.758 3.15a1.2 1.2 0 0 1 0 1.698z"/></svg>
+          </button>
+        </div>
+      );
+    };
+
+
+    function App() {
+      const { useState } = React;
+      const [formData, setFormData] = useState({
+        name: '',
+        address: '',
+        phoneNo: '',
+        district: '',
+        assemblyConstituency: '',
+        partNo: '',
+        slNo: '',
+        epicNo: '',
+        natureOfDuty: '',
+      });
+      
+      const [errors, setErrors] = useState({});
+      const [assemblyConstituencies, setAssemblyConstituencies] = useState([]);
+      const [partNumbers, setPartNumbers] = useState([]);
+      const [isSubmitting, setIsSubmitting] = useState(false);
+      const [submitStatus, setSubmitStatus] = useState(null); // 'success', 'error', or null
+      
+      const districts = Object.keys(locationData);
+
+      const handleDistrictChange = (e) => {
+        const district = e.target.value;
+        setFormData({
+          ...formData,
+          district,
+          assemblyConstituency: '',
+          partNo: '',
+        });
+        setAssemblyConstituencies(district ? Object.keys(locationData[district]) : []);
+        setPartNumbers([]);
+      };
+
+      const handleAssemblyConstituencyChange = (e) => {
+        const assemblyConstituency = e.target.value;
+        setFormData({
+          ...formData,
+          assemblyConstituency,
+          partNo: '',
+        });
+        setPartNumbers(
+          formData.district && assemblyConstituency
+            ? locationData[formData.district][assemblyConstituency]
+            : []
+        );
+      };
+
+      const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData({ ...formData, [name]: value });
+        if(errors[name]) {
+            setErrors({...errors, [name]: null});
+        }
+      };
+
+      const validateForm = () => {
+        const newErrors = {};
+        const phoneRegex = /^\d{10}$/;
+        const epicRegex = /^[A-Z]{3}\d{7}$/i;
+
+        if (formData.phoneNo && !phoneRegex.test(formData.phoneNo)) {
+          newErrors.phoneNo = 'Phone number must be exactly 10 digits.';
+        }
+
+        if (formData.epicNo && !epicRegex.test(formData.epicNo.toUpperCase())) {
+          newErrors.epicNo = 'EPIC No must start with 3 letters followed by 7 numbers.';
+        }
+
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+      };
+      
+      const handleSubmit = (e) => {
+          e.preventDefault();
+          
+          if (!validateForm()) {
+              return;
+          }
+          
+          setIsSubmitting(true);
+          setSubmitStatus(null);
+          
+          const scriptURL = 'https://script.google.com/macros/s/AKfycbzxGgKEfRuVpZm4kqOSQ-ZPtw95fc6qgnesXD0vgOjaH0fOpdLYOJLEl3e6pEQBOOk9NQ/exec';
+          const data = new FormData();
+          // Use the correct field names for the Google Sheet
+          data.append('Name', formData.name);
+          data.append('Address', formData.address);
+          data.append('Phone No', formData.phoneNo);
+          data.append('District', formData.district);
+          data.append('Assembly Constituency', formData.assemblyConstituency);
+          data.append('Part No', formData.partNo);
+          data.append('Sl No.', formData.slNo);
+          data.append('EPIC No', formData.epicNo);
+          data.append('Nature of Duty', formData.natureOfDuty);
+
+          fetch(scriptURL, { method: 'POST', body: data})
+            .then(response => {
+                console.log('Success!', response);
+                setIsSubmitting(false);
+                setSubmitStatus('success');
+                // Reset form
+                setFormData({
+                  name: '', address: '', phoneNo: '', district: '',
+                  assemblyConstituency: '', partNo: '', slNo: '',
+                  epicNo: '', natureOfDuty: '',
+                });
+                setAssemblyConstituencies([]);
+                setPartNumbers([]);
+                setErrors({});
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                setIsSubmitting(false);
+                setSubmitStatus('error');
+            });
+      }
+
+      return (
+        <div className="bg-gray-100 min-h-screen flex items-center justify-center p-4 font-sans">
+          <div className="w-full max-w-4xl bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+            <header className="mb-8 text-center">
+                <h1 className="text-3xl font-bold text-gray-800">Data Entry Portal</h1>
+                <p className="text-gray-500 mt-2">Please fill in the details below.</p>
+            </header>
+            
+            <SubmissionStatus status={submitStatus} onClose={() => setSubmitStatus(null)} />
+
+            <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                 <InputField id="name" label="Name" value={formData.name} onChange={handleChange} />
+                 <InputField id="address" label="Address" value={formData.address} onChange={handleChange} />
+                 <InputField id="phoneNo" label="Phone No" value={formData.phoneNo} onChange={handleChange} type="tel" error={errors.phoneNo} />
+                 <InputField id="slNo" label="Sl No." value={formData.slNo} onChange={handleChange} />
+                 <InputField id="epicNo" label="EPIC No" value={formData.epicNo} onChange={handleChange} error={errors.epicNo} />
+                 <InputField id="natureOfDuty" label="Nature of Duty" value={formData.natureOfDuty} onChange={handleChange} />
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-gray-200">
+                <SelectField 
+                    id="district" 
+                    label="District" 
+                    value={formData.district} 
+                    onChange={handleDistrictChange}
+                    options={districts}
+                    placeholder="Select District"
+                />
+                <SelectField 
+                    id="assemblyConstituency" 
+                    label="Assembly Constituency" 
+                    value={formData.assemblyConstituency} 
+                    onChange={handleAssemblyConstituencyChange}
+                    options={assemblyConstituencies}
+                    disabled={!formData.district}
+                    placeholder="Select Constituency"
+                />
+                 <SelectField 
+                    id="partNo" 
+                    label="Part No" 
+                    value={formData.partNo} 
+                    onChange={handleChange}
+                    options={partNumbers}
+                    disabled={!formData.assemblyConstituency}
+                    placeholder="Select Part No."
+                />
+              </div>
+
+              <div className="pt-6 text-right">
+                  <button 
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200 disabled:bg-indigo-300 disabled:cursor-not-allowed"
+                  >
+                    {isSubmitting ? 'Submitting...' : 'Submit Data'}
+                  </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+
+    </script>
+</body>
+</html>
+
